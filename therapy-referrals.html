@@ -176,102 +176,327 @@
             </div>
           </div>
 
-          <!-- Sends to our Google Apps Script web app once ENDPOINT is set in
-               myo-forms.js. Until then the page is print-only.
-               onsubmit stays "return false" so a form can never submit to this
-               page and put patient details in the address bar. -->
-          <form class="t-form" id="referralForm" onsubmit="return false;">
+          <!-- Sends to our Google Apps Script web app (ENDPOINT in myo-forms.js),
+               which emails the referral and a PDF copy to the myo@ inbox.
+               onsubmit stays "return false" so the form can never put patient
+               details in the address bar. Checkbox values that drive the form
+               logic must match the constants in setup/referral-apps-script.gs.
+               Orthodontists can use therapy-referrals.html?ortho#form, which
+               preselects the orthodontic options. -->
+          <form class="t-form rf-form" id="referralForm" onsubmit="return false;">
 
-            <p class="t-form-title">Orofacial Myofunctional Therapy Referral</p>
-
-            <div class="t-form-group">
-              <span class="t-form-legend">Patient</span>
-              <div class="t-field t-field--wide">
-                <label for="p-name">Name</label>
-                <input type="text" id="p-name" name="patient_name" maxlength="100" autocomplete="off" required />
-              </div>
-              <div class="t-field">
-                <label for="p-dob">Date of birth</label>
-                <input type="text" id="p-dob" name="patient_dob" maxlength="30" placeholder="MM / DD / YYYY" autocomplete="off" />
-              </div>
-              <div class="t-field">
-                <label for="p-phone">Patient or family phone</label>
-                <input type="tel" id="p-phone" name="patient_phone" maxlength="40" autocomplete="off" required />
-              </div>
-              <div class="t-field t-field--wide">
-                <label for="p-guardian">Parent or guardian, if a minor</label>
-                <input type="text" id="p-guardian" name="guardian" maxlength="100" autocomplete="off" />
-              </div>
+            <p class="t-form-title">Provider Referral &amp; Diagnostic Confirmation</p>
+            <div class="rf-intro">
+              <p>
+                Thank you for referring your patient to Saltwater Smile Suite. The
+                referral takes about a minute. If the family may seek insurance
+                reimbursement, you can also add diagnoses and medical necessity
+                before signing.
+              </p>
+              <p class="rf-req-note"><span class="rf-req" aria-hidden="true">*</span> Required</p>
             </div>
 
-            <div class="t-form-group">
-              <span class="t-form-legend">Referring Provider</span>
-              <div class="t-field">
-                <label for="r-name">Name and credentials</label>
-                <input type="text" id="r-name" name="provider_name" maxlength="100" required />
+            <!-- 1. PATIENT -->
+            <section class="rf-section" aria-labelledby="rf-s1">
+              <h3 class="rf-section-title" id="rf-s1"><span class="rf-num">1</span> Patient</h3>
+              <div class="t-form-group rf-print3">
+                <div class="t-field">
+                  <label for="p-name">Patient full name <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="p-name" name="patient_name" maxlength="100" autocomplete="off" required />
+                </div>
+                <div class="t-field">
+                  <label for="p-dob">Date of birth <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="date" id="p-dob" name="patient_dob" min="1900-01-01" autocomplete="off" required />
+                </div>
+                <div class="t-field">
+                  <label for="p-phone">Patient or guardian phone</label>
+                  <input type="tel" id="p-phone" name="patient_phone" maxlength="40" autocomplete="off" />
+                </div>
+                <div class="t-field">
+                  <label for="p-email">Patient or guardian email</label>
+                  <input type="email" id="p-email" name="patient_email" maxlength="120" autocomplete="off" />
+                </div>
+                <div class="t-field t-field--wide">
+                  <label for="p-guardian">Parent or legal guardian, if applicable</label>
+                  <input type="text" id="p-guardian" name="guardian" maxlength="100" autocomplete="off" />
+                </div>
+                <p class="rf-hint">A phone number or email is required so we can reach the patient or family.</p>
               </div>
-              <div class="t-field">
-                <label for="r-practice">Practice</label>
-                <input type="text" id="r-practice" name="practice" maxlength="120" />
-              </div>
-              <div class="t-field">
-                <label for="r-phone">Phone</label>
-                <input type="tel" id="r-phone" name="provider_phone" maxlength="40" />
-              </div>
-              <div class="t-field">
-                <label for="r-email">Preferred contact for updates</label>
-                <input type="text" id="r-email" name="provider_contact" maxlength="120" placeholder="Email or phone" required />
-              </div>
-            </div>
+            </section>
 
-            <div class="t-form-group">
-              <span class="t-form-legend">Orthodontic Status</span>
-              <ul class="t-checks">
-                <li><label><input type="checkbox" name="ortho_status" value="Before treatment" /> Before treatment</label></li>
-                <li><label><input type="checkbox" name="ortho_status" value="Palatal expansion" /> Palatal expansion</label></li>
-                <li><label><input type="checkbox" name="ortho_status" value="In braces" /> In braces</label></li>
-                <li><label><input type="checkbox" name="ortho_status" value="In aligners" /> In aligners</label></li>
-                <li><label><input type="checkbox" name="ortho_status" value="In retention" /> In retention</label></li>
-                <li><label><input type="checkbox" name="ortho_status" value="Not an orthodontic patient" /> Not an orthodontic patient</label></li>
-              </ul>
-            </div>
-
-            <div class="t-form-group">
-              <span class="t-form-legend">Reason for Referral</span>
-              <ul class="t-checks">
-                <li><label><input type="checkbox" name="reason" value="Tongue thrust or atypical swallow" /> Tongue thrust or atypical swallow</label></li>
-                <li><label><input type="checkbox" name="reason" value="Anterior open bite" /> Anterior open bite</label></li>
-                <li><label><input type="checkbox" name="reason" value="Orthodontic relapse or retention concern" /> Orthodontic relapse or retention concern</label></li>
-                <li><label><input type="checkbox" name="reason" value="Chronic mouth breathing" /> Chronic mouth breathing</label></li>
-                <li><label><input type="checkbox" name="reason" value="Restricted tongue mobility" /> Restricted tongue mobility</label></li>
-                <li><label><input type="checkbox" name="reason" value="Tongue-tie release, pre- or post-operative" /> Tongue-tie release, pre- or post-operative</label></li>
-                <li><label><input type="checkbox" name="reason" value="Non-nutritive sucking habit" /> Non-nutritive sucking habit</label></li>
-                <li><label><input type="checkbox" name="reason" value="Bruxism or clenching" /> Bruxism or clenching</label></li>
-                <li><label><input type="checkbox" name="reason" value="TMD or orofacial pain" /> TMD or orofacial pain</label></li>
-                <li><label><input type="checkbox" name="reason" value="Sleep-disordered breathing, adjunct care" /> Sleep-disordered breathing, adjunct care</label></li>
-                <li><label><input type="checkbox" name="reason" value="Other" /> Other</label></li>
-              </ul>
-            </div>
-
-            <div class="t-form-group">
-              <span class="t-form-legend">Clinical Notes</span>
-              <div class="t-field t-field--wide">
-                <label for="notes" class="t-sr-only">Clinical notes</label>
-                <textarea id="notes" name="notes" maxlength="4000" rows="4"></textarea>
+            <!-- 2. REFERRING PROVIDER -->
+            <section class="rf-section" aria-labelledby="rf-s2">
+              <h3 class="rf-section-title" id="rf-s2"><span class="rf-num">2</span> Referring Provider</h3>
+              <div class="t-form-group rf-print3">
+                <div class="t-field">
+                  <label for="r-name">Full name <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="r-name" name="provider_name" maxlength="100" required />
+                </div>
+                <div class="t-field">
+                  <label for="r-creds">Credentials <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="r-creds" name="provider_credentials" maxlength="60" placeholder="e.g., DDS, MS" required />
+                </div>
+                <div class="t-field">
+                  <label for="r-practice">Practice name <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="r-practice" name="practice" maxlength="120" required />
+                </div>
+                <div class="t-field">
+                  <label for="r-specialty">Specialty</label>
+                  <select id="r-specialty" name="provider_specialty">
+                    <option value="">Select a specialty</option>
+                    <option>General Dentist</option>
+                    <option>Pediatric Dentist</option>
+                    <option>Orthodontist</option>
+                    <option>Oral and Maxillofacial Surgeon</option>
+                    <option>ENT / Otolaryngologist</option>
+                    <option>Primary Care Physician</option>
+                    <option>Pediatrician</option>
+                    <option>Sleep Medicine Physician</option>
+                    <option>Allergist / Immunologist</option>
+                    <option>Speech-Language Pathologist</option>
+                    <option>Other Healthcare Provider</option>
+                  </select>
+                </div>
+                <div class="t-field t-field--wide" id="rfSpecialtyOther" hidden>
+                  <label for="r-specialty-other">Please specify</label>
+                  <input type="text" id="r-specialty-other" name="provider_specialty_other" maxlength="100" />
+                </div>
+                <div class="t-field">
+                  <label for="r-email">Email <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="email" id="r-email" name="provider_email" maxlength="120" required />
+                </div>
+                <div class="t-field">
+                  <label for="r-phone">Practice phone</label>
+                  <input type="tel" id="r-phone" name="provider_phone" maxlength="40" />
+                </div>
+                <div class="t-field">
+                  <label for="r-fax">Fax</label>
+                  <input type="tel" id="r-fax" name="provider_fax" maxlength="40" />
+                </div>
+                <div class="t-field">
+                  <label for="r-npi">Individual NPI</label>
+                  <input type="text" id="r-npi" name="provider_npi" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="The 10-digit individual NPI" placeholder="10 digits" />
+                </div>
               </div>
-            </div>
+            </section>
 
-            <div class="t-form-group t-noprint" data-rf="online" hidden>
-              <span class="t-form-legend">Photos &amp; Files <span class="rf-optional">(optional)</span></span>
-              <div class="t-field t-field--wide">
-                <label for="r-files" class="rf-drop">
-                  <input type="file" id="r-files" name="files" multiple accept="image/*,.heic,.heif,.pdf" />
-                  <span class="rf-drop-title">Add photos or files</span>
-                  <span class="rf-drop-hint">Intraoral photos, X-rays, or records. Photos or PDFs, up to 5 files (20&nbsp;MB total).</span>
-                </label>
-                <ul class="rf-files" id="rfFileList" hidden></ul>
+            <!-- 3. REASON FOR REFERRAL -->
+            <section class="rf-section" aria-labelledby="rf-s3">
+              <h3 class="rf-section-title" id="rf-s3"><span class="rf-num">3</span> Reason for Referral</h3>
+              <div class="t-form-group" role="group" aria-labelledby="rf-reasons-label">
+                <span class="t-form-legend" id="rf-reasons-label">Select all that apply <span class="rf-req" aria-hidden="true">*</span></span>
+                <ul class="t-checks rf-checks-1col rf-reasons">
+                  <li><label><input type="checkbox" name="referral_reasons" value="Myofunctional evaluation and treatment" /> <span>Myofunctional evaluation and treatment</span></label></li>
+                  <li>
+                    <label><input type="checkbox" name="referral_reasons" value="Orthodontic support" data-rf-ortho /> <span>Orthodontic support <span class="rf-optional">(before, during or after treatment, or relapse)</span></span></label>
+                    <div class="rf-sub" id="rfOrthoStage" hidden>
+                      <span class="rf-sub-label">Current orthodontic status</span>
+                      <ul class="rf-inline">
+                        <li><label><input type="checkbox" name="ortho_status" value="Before treatment" /> <span>Before treatment</span></label></li>
+                        <li><label><input type="checkbox" name="ortho_status" value="Palatal expansion" /> <span>Palatal expansion</span></label></li>
+                        <li><label><input type="checkbox" name="ortho_status" value="In braces" /> <span>In braces</span></label></li>
+                        <li><label><input type="checkbox" name="ortho_status" value="In aligners" /> <span>In aligners</span></label></li>
+                        <li><label><input type="checkbox" name="ortho_status" value="In retention" /> <span>In retention</span></label></li>
+                        <li><label><input type="checkbox" name="ortho_status" value="Relapse concern" /> <span>Relapse concern</span></label></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li><label><input type="checkbox" name="referral_reasons" value="Tongue thrust, swallowing or oral habits" /> <span>Tongue thrust, swallowing or oral habits</span></label></li>
+                  <li>
+                    <label><input type="checkbox" name="referral_reasons" value="Tongue tie" data-rf-tie /> <span>Tongue tie</span></label>
+                    <div class="rf-sub" id="rfTieTiming" hidden>
+                      <ul class="rf-inline">
+                        <li><label><input type="radio" name="tie_timing" value="Before a planned release" /> <span>Before a planned release</span></label></li>
+                        <li><label><input type="radio" name="tie_timing" value="After a release" /> <span>After a release</span></label></li>
+                        <li><label><input type="radio" name="tie_timing" value="Release not yet decided" /> <span>Not yet decided</span></label></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li><label><input type="checkbox" name="referral_reasons" value="Breathing or airway concerns" /> <span>Breathing or airway concerns</span></label></li>
+                  <li><label><input type="checkbox" name="referral_reasons" value="Jaw or TMJ concerns" /> <span>Jaw or TMJ concerns</span></label></li>
+                  <li><label><input type="checkbox" name="referral_reasons" value="Other" data-rf-reason-other /> <span>Other</span></label></li>
+                </ul>
+                <div class="t-field t-field--wide">
+                  <label for="r-details">Notes <span class="rf-req" data-req-for="r-details" aria-hidden="true" hidden>*</span> <span class="rf-optional">(anything we should know)</span></label>
+                  <textarea id="r-details" name="reason_details" maxlength="2000" rows="2"></textarea>
+                </div>
+                <div class="t-field t-field--wide t-noprint" data-rf="online" hidden>
+                  <label for="r-files" class="rf-drop">
+                    <input type="file" id="r-files" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
+                    <span class="rf-drop-title">Attach records <span class="rf-optional">(optional)</span></span>
+                    <span class="rf-drop-hint">Photos, radiographs, treatment plans or other records &middot; PDF, JPG or PNG &middot; up to 5 files, 20&nbsp;MB total</span>
+                  </label>
+                  <ul class="rf-files" id="rfFileList" hidden></ul>
+                </div>
               </div>
-            </div>
+            </section>
+
+            <!-- OPTIONAL: DIAGNOSIS AND MEDICAL NECESSITY -->
+            <details class="rf-more" id="rfMore">
+              <summary>
+                <span class="rf-more-title">Add diagnosis &amp; medical necessity</span>
+                <span class="rf-more-hint">Optional &middot; supports the family&rsquo;s insurance reimbursement</span>
+              </summary>
+              <div class="rf-more-body">
+                <p class="rf-section-intro">
+                  Only select diagnoses confirmed through your professional evaluation
+                  and within your scope of practice. Findings below are observations
+                  and are not coded as diagnoses.
+                </p>
+
+                <div class="t-form-group" role="group" aria-labelledby="rf-dx-label">
+                  <span class="t-form-legend" id="rf-dx-label">Established diagnoses (ICD-10)</span>
+                  <ul class="t-checks rf-checks-1col">
+                    <li><label><input type="checkbox" name="diagnoses" value="Q38.1 — Ankyloglossia (tongue tie)" /> <span><b>Q38.1</b> &mdash; Ankyloglossia (tongue tie)</span></label></li>
+                    <li><label><input type="checkbox" name="diagnoses" value="M26.50 — Dentofacial functional abnormalities, unspecified" /> <span><b>M26.50</b> &mdash; Dentofacial functional abnormalities, unspecified</span></label></li>
+                    <li><label><input type="checkbox" name="diagnoses" value="R06.5 — Mouth breathing" /> <span><b>R06.5</b> &mdash; Mouth breathing</span></label></li>
+                    <li><label><input type="checkbox" name="diagnoses" value="Other confirmed diagnosis" data-rf-other-dx /> <span>Other confirmed diagnosis</span></label></li>
+                    <li><label><input type="checkbox" name="diagnoses" value="No confirmed diagnosis at this time — evaluation requested" data-rf-no-dx /> <span>No confirmed diagnosis at this time &mdash; evaluation requested</span></label></li>
+                  </ul>
+
+                  <div class="rf-other-dx" id="rfOtherDx" hidden>
+                    <div id="rfDxRows">
+                      <div class="rf-dx-row">
+                        <div class="t-field">
+                          <label><span>Diagnosis description <span class="rf-req" aria-hidden="true">*</span></span>
+                            <input type="text" name="other_dx_desc" data-list maxlength="200" />
+                          </label>
+                        </div>
+                        <div class="t-field">
+                          <label><span>ICD-10 code, if known</span>
+                            <input type="text" name="other_dx_code" data-list maxlength="10" placeholder="e.g., G47.33" autocapitalize="characters" />
+                          </label>
+                        </div>
+                        <button type="button" class="rf-remove" aria-label="Remove this diagnosis" hidden>&times;</button>
+                      </div>
+                    </div>
+                    <button type="button" class="rf-add" id="rfAddDx">+ Add another diagnosis</button>
+                  </div>
+
+                  <div class="t-field">
+                    <label for="dx-date">Date diagnosis established</label>
+                    <input type="date" id="dx-date" name="dx_date" min="1900-01-01" />
+                  </div>
+                </div>
+
+                <div class="t-form-group">
+                  <span class="t-form-legend">Clinical findings</span>
+                  <div class="rf-findings">
+                    <div role="group" aria-labelledby="rf-f1">
+                      <span class="rf-group-label" id="rf-f1">Tongue function</span>
+                      <ul class="t-checks">
+                        <li><label><input type="checkbox" name="findings" value="Low or improper tongue resting posture" /> <span>Low or improper tongue resting posture</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Tongue thrust" /> <span>Tongue thrust</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Restricted tongue mobility" /> <span>Restricted tongue mobility</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Reduced tongue strength or coordination" /> <span>Reduced tongue strength or coordination</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Compensatory tongue movement" /> <span>Compensatory tongue movement</span></label></li>
+                      </ul>
+                    </div>
+                    <div role="group" aria-labelledby="rf-f2">
+                      <span class="rf-group-label" id="rf-f2">Breathing and oral rest posture</span>
+                      <ul class="t-checks">
+                        <li><label><input type="checkbox" name="findings" value="Habitual mouth breathing" /> <span>Habitual mouth breathing</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Open-mouth resting posture" /> <span>Open-mouth resting posture</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Inadequate lip seal" /> <span>Inadequate lip seal</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Difficulty maintaining nasal breathing" /> <span>Difficulty maintaining nasal breathing</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Airway-related concerns" /> <span>Airway-related concerns</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Snoring or sleep-related concerns" /> <span>Snoring or sleep-related concerns</span></label></li>
+                      </ul>
+                    </div>
+                    <div role="group" aria-labelledby="rf-f3">
+                      <span class="rf-group-label" id="rf-f3">Swallowing and oral function</span>
+                      <ul class="t-checks">
+                        <li><label><input type="checkbox" name="findings" value="Improper swallowing pattern" /> <span>Improper swallowing pattern</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Orofacial muscle dysfunction" /> <span>Orofacial muscle dysfunction</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Excessive facial muscle recruitment" /> <span>Excessive facial muscle recruitment</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Chewing difficulties" /> <span>Chewing difficulties</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Oral habits, including thumb-sucking or nail-biting" /> <span>Oral habits, including thumb-sucking or nail-biting</span></label></li>
+                      </ul>
+                    </div>
+                    <div role="group" aria-labelledby="rf-f4">
+                      <span class="rf-group-label" id="rf-f4">Orthodontic and structural</span>
+                      <ul class="t-checks">
+                        <li><label><input type="checkbox" name="findings" value="Malocclusion" /> <span>Malocclusion</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Anterior open bite" /> <span>Anterior open bite</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Posterior open bite" /> <span>Posterior open bite</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Excessive overjet" /> <span>Excessive overjet</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Crossbite" /> <span>Crossbite</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Narrow palate" /> <span>Narrow palate</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Orthodontic relapse" /> <span>Orthodontic relapse</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Concerns regarding orthodontic stability" /> <span>Concerns regarding orthodontic stability</span></label></li>
+                      </ul>
+                    </div>
+                    <div role="group" aria-labelledby="rf-f5">
+                      <span class="rf-group-label" id="rf-f5">Jaw function</span>
+                      <ul class="t-checks">
+                        <li><label><input type="checkbox" name="findings" value="TMJ-related functional concerns" /> <span>TMJ-related functional concerns</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Jaw muscle tension" /> <span>Jaw muscle tension</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Clenching or grinding" /> <span>Clenching or grinding</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Restricted jaw mobility" /> <span>Restricted jaw mobility</span></label></li>
+                        <li><label><input type="checkbox" name="findings" value="Other clinical findings" data-rf-finding-other /> <span>Other clinical findings</span></label></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="t-field t-field--wide">
+                    <label for="f-notes">Additional findings, functional limitations or relevant medical history <span class="rf-req" data-req-for="f-notes" aria-hidden="true" hidden>*</span></label>
+                    <textarea id="f-notes" name="findings_notes" maxlength="4000" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="t-form-group" role="group" aria-labelledby="rf-rec-label">
+                  <span class="t-form-legend" id="rf-rec-label">Treatment recommendation</span>
+                  <ul class="t-checks rf-checks-1col">
+                    <li><label><input type="checkbox" name="recommendations" value="I recommend a comprehensive orofacial myofunctional evaluation." /> <span>I recommend a comprehensive orofacial myofunctional evaluation.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="I recommend orofacial myofunctional therapy to address the patient's documented functional abnormalities." data-rf-therapy /> <span>I recommend orofacial myofunctional therapy to address the patient&rsquo;s documented functional abnormalities.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Myofunctional therapy is recommended in conjunction with orthodontic treatment." data-rf-therapy data-rf-exclusive="ortho" /> <span>Myofunctional therapy is recommended in conjunction with orthodontic treatment.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Myofunctional therapy is recommended independently of orthodontic treatment." data-rf-therapy data-rf-exclusive="ortho" /> <span>Myofunctional therapy is recommended independently of orthodontic treatment.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Myofunctional therapy is recommended before a planned lingual frenectomy or frenotomy." data-rf-therapy /> <span>Myofunctional therapy is recommended before a planned lingual frenectomy or frenotomy.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Myofunctional therapy is recommended following a lingual frenectomy or frenotomy." data-rf-therapy /> <span>Myofunctional therapy is recommended following a lingual frenectomy or frenotomy.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Additional medical or dental evaluation is recommended before initiating therapy." /> <span>Additional medical or dental evaluation is recommended before initiating therapy.</span></label></li>
+                    <li><label><input type="checkbox" name="recommendations" value="Medical necessity has not yet been determined." data-rf-exclusive="necessity" /> <span>Medical necessity has not yet been determined.</span></label></li>
+                  </ul>
+                  <div class="t-field t-field--wide">
+                    <label for="m-rationale">Medical necessity / clinical rationale <span class="rf-req" data-req-for="m-rationale" aria-hidden="true" hidden>*</span> <span class="rf-optional" data-opt-for="m-rationale">(required when recommending therapy)</span></label>
+                    <textarea id="m-rationale" name="rationale" maxlength="4000" rows="4" placeholder="Functional limitations, relevant findings, why therapy is recommended, and anticipated benefits (for example, improved tongue rest posture, lip seal, swallowing, or stability during and after orthodontic treatment)."></textarea>
+                  </div>
+                  <ul class="t-checks rf-checks-1col rf-attest">
+                    <li><label><input type="checkbox" name="attest_necessity" value="yes" data-rf-necessity data-rf-exclusive="necessity" /> <span>Based on my professional evaluation, I believe orofacial myofunctional therapy is clinically indicated to address the documented functional limitations and established diagnoses.</span></label></li>
+                  </ul>
+                  <p class="rf-note">
+                    Completing this referral does not guarantee insurance coverage or
+                    reimbursement. Some insurers may require a separate letter of medical
+                    necessity or additional documentation.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <!-- 4. SIGN -->
+            <section class="rf-section" aria-labelledby="rf-s4">
+              <h3 class="rf-section-title" id="rf-s4"><span class="rf-num">4</span> Sign &amp; Send</h3>
+              <div class="t-form-group rf-sign-group">
+                <ul class="t-checks rf-checks-1col rf-attest">
+                  <li><label><input type="checkbox" name="attest_accuracy" value="yes" required /> <span>I confirm that the information provided in this referral accurately reflects my professional evaluation of the patient. Any diagnoses identified above have been established within my professional scope of practice. <span class="rf-req" aria-hidden="true">*</span></span></label></li>
+                </ul>
+                <div class="t-field">
+                  <label for="s-name">Signing provider name and credentials <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="s-name" name="signer_name" maxlength="150" required />
+                </div>
+                <div class="t-field">
+                  <label for="s-signature">Electronic signature <span class="rf-req" aria-hidden="true">*</span></label>
+                  <input type="text" id="s-signature" class="rf-signature" name="signature" maxlength="100" placeholder="Type your full name" autocomplete="off" required />
+                </div>
+                <div class="t-field t-printonly">
+                  <label>Date</label>
+                  <span class="t-line-fill"></span>
+                </div>
+                <p class="rf-statement">
+                  By entering my name and submitting this form, I intend to electronically
+                  sign this referral and attest to the accuracy of the information provided.
+                  The date and time are recorded when you send it.
+                </p>
+              </div>
+            </section>
 
             <!-- left empty by people; spam bots fill it in -->
             <div class="rf-trap" aria-hidden="true">
@@ -287,14 +512,9 @@
             </div>
             <div id="rfStatus" class="t-sent rf-status t-noprint" role="status" hidden></div>
 
-            <!-- signature lines appear only on the printed copy -->
-            <div class="t-form-sign t-printonly">
-              <div class="t-field"><label>Provider signature</label><span class="t-line-fill"></span></div>
-              <div class="t-field"><label>Date</label><span class="t-line-fill"></span></div>
-            </div>
-
             <p class="t-form-foot">
-              Saltwater Smile Suite &middot; 110 Stillwell Ave, Suite C &middot; Tillamook, Oregon 97141<br />
+              Saltwater Smile Suite LLC &middot; Orofacial Myofunctional Therapy<br />
+              110 Stillwell Ave, Ste C &middot; Tillamook, OR 97141-2117<br />
               (503) 468-7006 &middot; myo@saltwatersmilesuite.com &middot; saltwatersmilesuite.com
             </p>
           </form>
@@ -347,6 +567,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="myo-forms.js"></script>
+    <script src="myo-forms.js?v=3"></script>
   </body>
 </html>

@@ -1277,6 +1277,10 @@ body.therapy {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+.t-field input[type="text"],
+.t-field input[type="tel"],
+.t-field input[type="email"] { height: 2.6rem; }
+
 .t-field textarea { resize: vertical; line-height: 1.6; }
 
 .t-field input:focus,
@@ -2174,12 +2178,282 @@ body.therapy {
 }
 
 /* ══════════════════════════════════════════
-   PRINT: referral form only, on one page
+   PROVIDER REFERRAL & DIAGNOSTIC CONFIRMATION
+══════════════════════════════════════════ */
+.rf-intro { margin: -0.4rem 0 0.4rem; }
+.rf-intro p {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--t-slate);
+  margin-bottom: 0.65rem;
+}
+.rf-intro .rf-req-note { font-size: 0.74rem; margin-bottom: 0; }
+.rf-req { color: var(--t-clay); font-weight: 500; }
+.rf-req[hidden], .rf-optional[hidden] { display: none; }
+
+.rf-section {
+  margin-top: 2.1rem;
+  padding-top: 1.7rem;
+  border-top: 1px solid var(--t-line);
+}
+.rf-section-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  margin-bottom: 0.9rem;
+}
+.rf-section-title .rf-optional { font-family: var(--font-sans); font-size: 0.72rem; }
+.rf-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--t-deep);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.rf-section-intro {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--t-slate);
+  margin: -0.3rem 0 1.1rem;
+}
+.rf-section .t-form-group:last-child { margin-bottom: 0; }
+.rf-hint {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--t-slate);
+  margin-top: 0.35rem;
+}
+.rf-note {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--t-text);
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--t-gold);
+  background: rgba(255, 255, 255, 0.6);
+}
+.t-checks.rf-checks-1col { columns: 1; }
+
+/* dropdowns and date pickers match the text boxes */
+.t-field select,
+.t-field input[type="date"] {
+  width: 100%;
+  height: 2.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--t-text);
+  background-color: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: 3px;
+  padding: 0.55rem 0.7rem;
+}
+.t-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2333495c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+}
+.t-field select:focus,
+.t-field input[type="date"]:focus {
+  outline: none;
+  border-color: var(--t-teal);
+  box-shadow: 0 0 0 3px rgba(70, 112, 124, 0.13);
+}
+
+/* clinical findings: one short list per category */
+.rf-findings {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem 2.5rem;
+}
+.rf-findings .t-form-legend { display: block; margin-bottom: 0.55rem; }
+.rf-findings .t-checks { columns: 1; }
+
+/* other confirmed diagnoses: repeatable rows */
+.rf-other-dx {
+  grid-column: 1 / -1;
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: 4px;
+}
+.rf-other-dx[hidden] { display: none; }
+.rf-dx-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2.6rem;
+  gap: 0.9rem;
+  align-items: end;
+  margin-bottom: 0.8rem;
+}
+.rf-dx-row label > span { display: block; margin-bottom: 0.3rem; }
+.rf-remove {
+  height: 2.6rem;
+  border: 1px solid var(--t-line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--t-slate);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.rf-remove:hover { color: var(--t-clay); border-color: var(--t-clay); }
+.rf-add {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-deep);
+  background: transparent;
+  border: 1px dashed var(--t-line);
+  border-radius: 3px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+.rf-add:hover { border-color: var(--t-deep); }
+
+/* attestation and electronic signature */
+.rf-attest li { font-size: 0.86rem; line-height: 1.6; color: var(--t-text); margin-bottom: 0.8rem; }
+.t-field input.rf-signature {
+  height: 2.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.rf-statement {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--t-slate);
+}
+
+/* follow-up choices that open under a checked reason */
+.rf-sub {
+  margin: 0.55rem 0 0.35rem 1.45rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: 4px;
+}
+.rf-sub[hidden] { display: none; }
+.rf-sub-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-clay);
+  margin-bottom: 0.5rem;
+}
+.rf-inline { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem 1.4rem; }
+.t-checks .rf-inline li { margin: 0; padding: 0; font-size: 0.84rem; }
+.rf-inline label { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+.rf-inline input { width: 0.9rem; height: 0.9rem; margin: 0; accent-color: var(--t-teal); }
+
+/* optional diagnosis & medical necessity: closed until the provider opens it */
+.rf-more {
+  margin-top: 2.1rem;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: 5px;
+}
+.rf-more summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 3.2rem 1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.rf-more summary::-webkit-details-marker { display: none; }
+.rf-more summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--t-deep);
+}
+.rf-more[open] summary::after { content: '\2013'; }
+.rf-more summary:hover .rf-more-title { color: var(--t-teal); }
+.rf-more-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  transition: color 0.15s;
+}
+.rf-more-hint {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 300;
+  color: var(--t-slate);
+}
+.rf-more-body {
+  padding: 0 1.2rem 1.3rem;
+  border-top: 1px solid var(--t-line);
+}
+.rf-more-body .rf-section-intro { margin: 1rem 0 0.2rem; }
+.rf-more-body .t-form-group { margin: 1.3rem 0 0; }
+.rf-group-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .rf-sub { margin-left: 0; }
+  .rf-findings { grid-template-columns: 1fr; }
+  .rf-dx-row { grid-template-columns: 1fr 2.6rem; }
+  .rf-dx-row .t-field:first-child { grid-column: 1 / -1; }
+  .rf-section-title { font-size: 1.15rem; }
+}
+
+/* ══════════════════════════════════════════
+   PRINT: the referral form only (blank or filled in)
    (kept last so it overrides the screen rules above)
 ══════════════════════════════════════════ */
 @media print {
   @page { size: letter; margin: 0.5in; }
-  body.therapy { background: #fff; }
+  /* plain block layout: the page's full-height flex layout adds a blank last page */
+  body.therapy { background: #fff; display: block !important; min-height: 0 !important; }
   nav, .t-subnav, footer, .t-noprint { display: none !important; }
   .t-section { padding: 0 !important; background: #fff !important; }
   .t-form {
@@ -2188,31 +2462,64 @@ body.therapy {
     margin: 0 !important;
     background: #fff !important;
   }
-  .t-form-title { margin-bottom: 0.9rem; padding-bottom: 0.5rem; font-size: 1.2rem; }
+  .t-form-title { margin-bottom: 0.5rem; padding-bottom: 0.4rem; font-size: 1.2rem; }
+  .rf-intro p, .rf-section-intro { font-size: 0.7rem; line-height: 1.45; margin-bottom: 0.35rem; }
+  .rf-intro p:not(.rf-req-note) { display: none; }
+  .rf-section { margin-top: 0.5rem; padding-top: 0.45rem; }
+  .rf-section-title { font-size: 1rem; margin-bottom: 0.4rem; break-after: avoid; }
+  .rf-num {
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 0.6rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .t-form-group {
     grid-template-columns: 1fr 1fr !important;
-    gap: 0.45rem 1.5rem !important;
-    margin-bottom: 0.9rem !important;
-    break-inside: avoid;
+    gap: 0.4rem 1.5rem !important;
+    margin-bottom: 0.6rem !important;
   }
-  .t-field label { margin-bottom: 0.1rem; font-size: 0.7rem; }
+  .t-field, .rf-dx-row, .t-checks li { break-inside: avoid; }
+  .t-field label { margin-bottom: 0.1rem; font-size: 0.68rem; }
   .t-field input,
-  .t-field textarea {
+  .t-field textarea,
+  .t-field select {
+    min-height: 0 !important;
+    height: auto !important;
     border: none !important;
     border-bottom: 1px solid #888 !important;
     border-radius: 0 !important;
-    padding: 0.15rem 0 !important;
+    padding: 0.12rem 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     resize: none;
   }
-  .t-field textarea { height: 1.4in; }
+  .t-field textarea { height: auto; min-height: 0.55in !important; }
   .t-checks { columns: 2 !important; }
-  .t-checks li { margin-bottom: 0.2rem; font-size: 0.8rem; }
-  .t-form-actions { display: none !important; }
-  .t-printonly { display: grid !important; }
-  .t-form-sign { grid-template-columns: 2fr 1fr !important; gap: 1.5rem; padding-top: 0.6rem; }
+  .t-checks.rf-checks-1col, .rf-findings .t-checks { columns: 1 !important; }
+  .t-checks.rf-checks-1col.rf-reasons { columns: 2 !important; }
+  .rf-sign-group { grid-template-columns: 2fr 2fr 1fr !important; }
+  .rf-print3 { grid-template-columns: 1fr 1fr 1fr !important; }
+  .rf-print3 .t-field--wide { grid-column: auto !important; }
+  .rf-print3 .rf-hint { display: none; }
+  .t-checks li { margin-bottom: 0.15rem; font-size: 0.76rem; }
+  .rf-findings { grid-template-columns: 1fr 1fr 1fr !important; gap: 0.5rem 1.2rem !important; }
+  .rf-other-dx { padding: 0 !important; border: none !important; }
+  .rf-add, .rf-remove { display: none !important; }
+  .rf-sub { margin: 0.2rem 0 0.2rem 1.3rem; padding: 0; border: none; background: none; }
+  .rf-inline li { font-size: 0.74rem; }
+  /* the optional section prints only when the provider opened it */
+  .rf-more:not([open]) { display: none !important; }
+  .rf-more { margin-top: 0.8rem; border: none; border-top: 1px solid var(--t-line); border-radius: 0; background: none; }
+  .rf-more summary { padding: 0.6rem 0 0; }
+  .rf-more summary::after, .rf-more-hint { display: none; }
+  .rf-more-title { font-size: 1rem; }
+  .rf-more-body { padding: 0; border: none; }
+  .rf-more-body .t-form-group { margin-top: 0.6rem !important; }
+  .rf-hint, .rf-note, .rf-statement { font-size: 0.68rem; }
+  .rf-note { padding: 0.3rem 0.6rem; }
+  .t-form-actions, .rf-trap { display: none !important; }
+  .t-printonly { display: block !important; }
   /* our contact line: large and dark enough to read on any printer */
-  .t-form-foot { margin-top: 1rem; font-size: 13pt; font-weight: 500; color: #1f2b36 !important; }
+  .t-form-foot { margin-top: 0.7rem; font-size: 13pt; font-weight: 500; color: #1f2b36 !important; break-inside: avoid; }
 }
-
