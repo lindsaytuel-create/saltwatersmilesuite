@@ -237,6 +237,20 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
+/* small MyoMentor Graduate badge under the team note */
+.team-cred {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.team-cred img {
+  width: 90px;
+  height: auto;
+  /* the logo file has a white background; this lets the page color show through */
+  mix-blend-mode: multiply;
+}
+
 /* shared note under the two bio cards */
 .team-note {
   max-width: 640px;
