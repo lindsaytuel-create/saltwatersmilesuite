@@ -2178,6 +2178,144 @@ body.therapy {
 }
 
 /* ══════════════════════════════════════════
+   RESEARCH PAGE: featured result and "see more"
+══════════════════════════════════════════ */
+.r-stat {
+  max-width: 780px;
+  margin: 2.5rem auto 0;
+  padding: 2rem 2.25rem 1.75rem;
+  background: var(--t-paper);
+  border: 1px solid var(--t-line);
+  border-top: 3px solid var(--t-indigo);
+  border-radius: 6px;
+  text-align: center;
+}
+.r-stat h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  margin: 0.35rem 0 1.4rem;
+}
+.r-stat p {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--t-slate);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.r-stat p.t-study-cite { margin-top: 1rem; max-width: none; }
+.r-stat + .t-cases-intro { margin-top: 2.25rem; }
+.r-stat-compare {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-bottom: 1.4rem;
+}
+.r-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 220px;
+}
+.r-stat-num {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--t-slate);
+}
+.r-stat-item--myo .r-stat-num { color: var(--t-indigo); }
+.r-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--t-slate);
+}
+.r-stat-label strong { font-weight: 500; color: var(--t-deep); }
+.r-stat-vs {
+  margin-top: 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--t-gold);
+}
+
+.r-more {
+  background: var(--t-paper);
+  border: 1px solid var(--t-line);
+  border-radius: 6px;
+}
+.r-more summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.4rem 3.5rem;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+.r-more summary::-webkit-details-marker { display: none; }
+.r-more summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--t-deep);
+}
+.r-more[open] summary::after { content: '\2013'; }
+.r-more-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  transition: color 0.15s;
+}
+.r-more summary:hover .r-more-title { color: var(--t-teal); }
+.r-more-hint {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--t-slate);
+}
+.r-more-body {
+  padding: 0.5rem 1.6rem 2.2rem;
+  border-top: 1px solid var(--t-line);
+}
+.r-more-body > h3.r-more-head {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--t-deep);
+  text-align: center;
+  margin: 2.4rem 0 0;
+}
+.r-more-body .t-videos,
+.r-more-body .t-cases,
+.r-more-body .t-orgs { margin-top: 1.5rem; }
+.r-more-body .t-study-group { margin-top: 2.4rem; }
+
+@media (max-width: 600px) {
+  .r-stat { padding: 1.5rem 1.2rem; }
+  .r-stat-compare { gap: 1rem; }
+  .r-stat-num { font-size: 2.4rem; }
+  .r-more summary { padding: 1.2rem 3rem 1.2rem 1.2rem; }
+  .r-more-body { padding: 0.5rem 1rem 1.6rem; }
+}
+
+/* ══════════════════════════════════════════
    PROVIDER REFERRAL & DIAGNOSTIC CONFIRMATION
 ══════════════════════════════════════════ */
 .rf-intro { margin: -0.4rem 0 0.4rem; }
