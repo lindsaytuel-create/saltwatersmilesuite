@@ -3,6 +3,8 @@
 
 /* ── Tokens ────────────────────────────── */
 :root {
+  /* light design only: keeps phone dark modes from re-coloring the site */
+  color-scheme: only light;
   --bg:         #d9cfc0;
   --cream:      #f3ede0;
   --olive:      #5a6147;
