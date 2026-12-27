@@ -201,6 +201,26 @@
 
 @media (max-width: 700px) {
   .hero { padding: 2.25rem 1.5rem 2.75rem; }
+
+  /* phones: the trees sit right behind the text, so the cream veil is
+     stronger and the small text is darker, with a soft glow to lift it */
+  .hero-scrim {
+    background:
+      linear-gradient(180deg,
+        rgba(243, 237, 224, 0.72) 0%,
+        rgba(243, 237, 224, 0.9) 35%,
+        rgba(243, 237, 224, 0.9) 70%,
+        rgba(243, 237, 224, 0.74) 100%);
+  }
+  .hero-eyebrow,
+  .hero-lede,
+  .hero-hours {
+    text-shadow: 0 0 2px rgba(243, 237, 224, 0.9), 0 0 12px rgba(243, 237, 224, 0.95);
+  }
+  .hero-eyebrow { color: #3a3f2b; }
+  .hero-lede { color: #2d2923; }
+  .hero-hours span { opacity: 1; color: #4f483c; }
+  .hero-hours strong { color: #2d2923; }
   .hero-logo { margin-bottom: 0.9rem; }
   .hero-logo img { width: 180px; }
 
