@@ -2615,6 +2615,15 @@ body.therapy {
   .t-split--photo-left { grid-template-columns: 1fr; }
 }
 
+/* ── Research: tongue-tie case (four photos: tongue, then sleep) ── */
+.t-case--tongue,
+.t-study-group--tongue { --t-accent: var(--t-deep); }
+
+.t-case-pair--quad { row-gap: 0.9rem; }
+.t-case-pair--quad figure:nth-child(even) figcaption { color: var(--t-accent); }
+
+.r-tt-study { margin-top: 2.25rem; text-align: left; }
+
 /* links to How It Works#faq land with the heading clear of the sticky menu */
 .t-faq { scroll-margin-top: 3.5rem; }
 
