@@ -716,3 +716,22 @@ footer {
   color: #c8bfae;
   font-style: italic;
 }
+
+/* ── Client reviews (smaller version, moved from the homepage) ── */
+.reviews-compact {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.reviews-compact .reviews-grid { gap: 1rem; margin-bottom: 1.25rem; }
+
+.reviews-compact .review-card {
+  padding: 1.1rem 1.35rem;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.reviews-compact .review-stars { font-size: 0.85rem; margin-bottom: 0.5rem; }
+.reviews-compact .review-text { font-size: 0.95rem; line-height: 1.65; margin-bottom: 0.6rem; }
