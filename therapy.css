@@ -12,7 +12,7 @@
      cream/sand tokens so the two halves of the site feel related. */
   --t-deep:     #33495c;   /* headings, primary marks */
   --t-deep-dk:  #263746;
-  --t-slate:    #6a6558;   /* body copy, warm grey-brown */
+  --t-slate:    #5c574c;   /* body copy, warm grey-brown */
   --t-sage:     #5a6147;   /* brand olive */
   --t-gold:     #c4aa7a;   /* brand gold */
   --t-paper:    #fbf7f0;   /* cards and light sections */
@@ -143,7 +143,7 @@ body.therapy {
 .t-lede {
   font-family: var(--font-sans);
   font-size: 1.02rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.85;
   color: var(--t-slate);
 }
@@ -187,7 +187,7 @@ body.therapy {
 .t-body p {
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.9;
   color: var(--t-slate);
   margin-bottom: 1.2rem;
@@ -242,7 +242,7 @@ body.therapy {
 .t-condition li {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
   padding-left: 1.1rem;
@@ -307,7 +307,7 @@ body.therapy {
 .t-fact p {
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   color: var(--t-slate);
 }
@@ -368,7 +368,7 @@ body.therapy {
 .t-step p {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -394,7 +394,7 @@ body.therapy {
 .t-callout p {
   font-family: var(--font-sans);
   font-size: 0.93rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: #d8cdb8;
   max-width: 520px;
@@ -453,7 +453,7 @@ body.therapy {
 .t-notice p {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -527,7 +527,7 @@ body.therapy {
 .t-refer-item p {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -574,7 +574,7 @@ body.therapy {
   display: block;
   font-family: var(--font-sans);
   font-size: 0.74rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
   margin-bottom: 0.3rem;
 }
@@ -600,7 +600,7 @@ body.therapy {
 .t-checks li {
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
   padding-left: 1.5rem;
   position: relative;
@@ -688,7 +688,7 @@ body.therapy {
 .t-sign-col li {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--t-slate);
   padding-left: 1.6rem;
@@ -742,7 +742,7 @@ body.therapy {
 .t-topic p {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
   margin-bottom: 0.85rem;
@@ -832,7 +832,7 @@ body.therapy {
 .t-phase-body p {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.85;
   color: var(--t-slate);
   margin-bottom: 0.9rem;
@@ -924,7 +924,7 @@ body.therapy {
 .t-acc li {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
   padding-left: 1.1rem;
@@ -992,7 +992,7 @@ body.therapy {
 .t-price-meta {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
   padding-bottom: 1rem;
   margin-bottom: 1rem;
@@ -1003,7 +1003,7 @@ body.therapy {
 .t-price-fine {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -1063,7 +1063,7 @@ body.therapy {
 .t-tier-visits {
   font-family: var(--font-sans);
   font-size: 0.76rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
   padding-bottom: 1rem;
   margin-bottom: 1rem;
@@ -1073,7 +1073,7 @@ body.therapy {
 .t-tier-desc {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
   margin-bottom: 1.1rem;
@@ -1087,7 +1087,7 @@ body.therapy {
 .t-tier li {
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--t-slate);
   padding-left: 1.2rem;
@@ -1118,7 +1118,7 @@ body.therapy {
 .t-list li {
   font-family: var(--font-sans);
   font-size: 0.93rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
   padding-left: 1.3rem;
@@ -1186,7 +1186,7 @@ body.therapy {
 .t-extended p {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
   margin-bottom: 0.8rem;
@@ -1228,7 +1228,7 @@ body.therapy {
 .t-package-sub {
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 
@@ -1244,7 +1244,7 @@ body.therapy {
 .t-package p {
   font-family: var(--font-sans);
   font-size: 0.89rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
   margin-bottom: 0.7rem;
@@ -1268,7 +1268,7 @@ body.therapy {
   width: 100%;
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-text);
   background: #fff;
   border: 1px solid var(--t-line);
@@ -1340,7 +1340,7 @@ body.therapy {
 .t-sent p {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 
@@ -1425,7 +1425,7 @@ body.therapy {
 .t-org p {
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
   flex: 1;
@@ -1507,7 +1507,7 @@ body.therapy {
 .t-video p:not(.t-video-meta) {
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -1563,7 +1563,7 @@ body.therapy {
 .t-study p:not(.t-study-type) {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
 }
@@ -1664,7 +1664,7 @@ body.therapy {
 .t-case-body p:not(.t-study-type) {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
 }
@@ -1690,7 +1690,7 @@ body.therapy {
   text-align: center;
   font-family: var(--font-sans);
   font-size: 0.74rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
 }
@@ -1800,7 +1800,7 @@ body.therapy {
 .t-stage li {
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   color: var(--t-slate);
   padding-left: 1.1rem;
@@ -1835,7 +1835,7 @@ body.therapy {
   margin-bottom: 1.1rem;
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
 }
@@ -1872,7 +1872,7 @@ body.therapy {
 .t-acc-answer p {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--t-slate);
 }
@@ -1912,7 +1912,7 @@ body.therapy {
   text-align: center;
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 
@@ -1975,7 +1975,7 @@ body.therapy {
 .t-path p {
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
 }
@@ -2059,7 +2059,7 @@ body.therapy {
 .t-legal li {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.85;
   color: var(--t-slate);
 }
@@ -2103,7 +2103,7 @@ body.therapy {
 .rf-optional {
   text-transform: none;
   letter-spacing: 0;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 
@@ -2150,7 +2150,7 @@ body.therapy {
 .rf-drop-hint {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 
@@ -2162,7 +2162,7 @@ body.therapy {
 .rf-files li {
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-text);
   padding: 0.35rem 0;
   border-bottom: 1px solid var(--t-line);
@@ -2200,7 +2200,7 @@ body.therapy {
 .r-stat p {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   color: var(--t-slate);
   max-width: 600px;
@@ -2287,7 +2287,7 @@ body.therapy {
 .r-more-hint {
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 .r-more-body {
@@ -2322,7 +2322,7 @@ body.therapy {
 .rf-intro p {
   font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
   margin-bottom: 0.65rem;
@@ -2365,7 +2365,7 @@ body.therapy {
 .rf-section-intro {
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--t-slate);
   margin: -0.3rem 0 1.1rem;
@@ -2375,7 +2375,7 @@ body.therapy {
   grid-column: 1 / -1;
   font-family: var(--font-sans);
   font-size: 0.74rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--t-slate);
   margin-top: 0.35rem;
@@ -2384,7 +2384,7 @@ body.therapy {
   grid-column: 1 / -1;
   font-family: var(--font-sans);
   font-size: 0.76rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--t-text);
   padding: 0.7rem 0.9rem;
@@ -2400,7 +2400,7 @@ body.therapy {
   height: 2.6rem;
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-text);
   background-color: #fff;
   border: 1px solid var(--t-line);
@@ -2488,7 +2488,7 @@ body.therapy {
   grid-column: 1 / -1;
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 300;
+  font-weight: 400;
   font-style: italic;
   line-height: 1.6;
   color: var(--t-slate);
@@ -2558,7 +2558,7 @@ body.therapy {
 .rf-more-hint {
   font-family: var(--font-sans);
   font-size: 0.76rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--t-slate);
 }
 .rf-more-body {
@@ -2582,6 +2582,62 @@ body.therapy {
   .rf-dx-row { grid-template-columns: 1fr 2.6rem; }
   .rf-dx-row .t-field:first-child { grid-column: 1 / -1; }
   .rf-section-title { font-size: 1.15rem; }
+}
+
+/* ── Who you'll work with (overview page) ── */
+.t-split--photo-left { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+
+.t-body .t-team-creds {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-slate);
+  margin: -0.4rem 0 1.1rem;
+}
+
+.t-team-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.t-team-badge {
+  width: 84px;
+  height: auto;
+  /* the logo file has a white background; let the section color show through */
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 860px) {
+  .t-split--photo-left { grid-template-columns: 1fr; }
+}
+
+/* links to How It Works#faq land with the heading clear of the sticky menu */
+.t-faq { scroll-margin-top: 3.5rem; }
+
+/* ── Therapy section links on phones ───────
+   One row that scrolls sideways (with a soft fade at the
+   edge) instead of wrapping onto two or three lines. */
+@media (max-width: 700px) {
+  .t-subnav-inner { padding: 0.7rem 0 0.45rem; gap: 0.3rem; }
+  .t-subnav-label { padding: 0 1.25rem; font-size: 0.62rem; }
+  .t-subnav-links {
+    position: relative;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 1.4rem;
+    overflow-x: auto;
+    padding: 0.4rem 2.5rem 0.45rem 1.25rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2.5rem), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2.5rem), transparent);
+  }
+  .t-subnav-links::-webkit-scrollbar { display: none; }
+  .t-subnav-links li { flex-shrink: 0; }
+  .t-subnav-links a { white-space: nowrap; font-size: 0.76rem; }
 }
 
 /* ══════════════════════════════════════════

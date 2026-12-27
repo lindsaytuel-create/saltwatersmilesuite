@@ -26,7 +26,11 @@
 
     <!-- NAV -->
     <nav>
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="site-menu" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <ul class="nav-links" id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li class="nav-has-dropdown"><a href="services.html" class="active">Smile Enhancements</a>
@@ -38,12 +42,10 @@
         </li>
         <li class="nav-has-dropdown"><a href="therapy.html">Myofunctional Therapy</a>
           <ul class="nav-sub">
-            <li><a href="therapy.html">Overview</a></li>
-            <li><a href="therapy-process.html">How It Works</a></li>
+            <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
             <li><a href="therapy-resources.html">Research</a></li>
             <li><a href="therapy-consult.html">Request a Consultation</a></li>
             <li><a href="therapy-referrals.html#form">Refer a Patient</a></li>
-            <li><a href="patient-portal.html">Patient Portal</a></li>
           </ul>
         </li>
         <li><a href="location.html">Location</a></li>

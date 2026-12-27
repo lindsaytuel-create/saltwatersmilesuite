@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Request a Consultation — Orofacial Myofunctional Therapy — Saltwater Smile Suite</title>
+    <title>Request an Orofacial Myofunctional Therapy Consultation | Saltwater Smile Suite, Tillamook OR</title>
     <meta name="description" content="Request a consultation for orofacial myofunctional therapy in Tillamook, Oregon. No referral needed. Tell us who the visit is for and we will reach out to schedule." />
     <link rel="canonical" href="https://saltwatersmilesuite.com/therapy-consult.html" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saltwater Smile Suite" />
-    <meta property="og:title" content="Request a Consultation — Orofacial Myofunctional Therapy — Saltwater Smile Suite" />
+    <meta property="og:title" content="Request an Orofacial Myofunctional Therapy Consultation | Saltwater Smile Suite, Tillamook OR" />
     <meta property="og:description" content="Request a consultation for orofacial myofunctional therapy in Tillamook, Oregon. No referral needed." />
     <meta property="og:url" content="https://saltwatersmilesuite.com/therapy-consult.html" />
     <meta property="og:image" content="https://saltwatersmilesuite.com/images/homehome-dark.jpg" />
@@ -26,7 +26,11 @@
 
     <!-- GLOBAL NAV -->
     <nav>
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="site-menu" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <ul class="nav-links" id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li class="nav-has-dropdown"><a href="services.html">Smile Enhancements</a>
@@ -38,12 +42,10 @@
         </li>
         <li class="nav-has-dropdown"><a href="therapy.html" class="active">Myofunctional Therapy</a>
           <ul class="nav-sub">
-            <li><a href="therapy.html">Overview</a></li>
-            <li><a href="therapy-process.html">How It Works</a></li>
+            <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
             <li><a href="therapy-resources.html">Research</a></li>
             <li><a href="therapy-consult.html">Request a Consultation</a></li>
             <li><a href="therapy-referrals.html#form">Refer a Patient</a></li>
-            <li><a href="patient-portal.html">Patient Portal</a></li>
           </ul>
         </li>
         <li><a href="location.html">Location</a></li>
@@ -54,10 +56,10 @@
     <!-- THERAPY SUB-NAV -->
     <div class="t-subnav">
       <div class="t-subnav-inner">
-        <span class="t-subnav-label">Myofunctional Therapy</span>
+        <span class="t-subnav-label">Orofacial Myofunctional Therapy</span>
         <ul class="t-subnav-links">
           <li><a href="therapy.html">Overview</a></li>
-          <li><a href="therapy-process.html">How It Works</a></li>
+          <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
           <li><a href="therapy-resources.html">Research</a></li>
           <li><a href="therapy-consult.html" class="active">Request a Consultation</a></li>
           <li><a href="therapy-referrals.html#form">Refer a Patient</a></li>
@@ -69,7 +71,7 @@
 
       <header class="t-header">
         <div class="t-header-inner">
-          <p class="t-eyebrow">For Patients &amp; Families</p>
+          <p class="t-eyebrow">Myo Inquiry &middot; For Patients &amp; Families</p>
           <h1>Request a consultation</h1>
           <p class="t-lede">
             Tell us who the visit is for, and we&rsquo;ll reach out to schedule a
@@ -154,7 +156,7 @@
             <div class="t-form-group">
               <span class="t-form-legend">Referred By <span class="rf-optional">(optional)</span></span>
               <div class="t-field t-field--wide">
-                <label for="c-referred">If a provider recommended myofunctional therapy, who was it?</label>
+                <label for="c-referred">If a provider recommended OMT, who was it?</label>
                 <input type="text" id="c-referred" name="referred_by" maxlength="150" placeholder="Provider and practice" />
               </div>
             </div>

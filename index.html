@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="google-site-verification" content="XsmyDMkrTSkPaGATxEDVUyKM2-7G69Oe80ovwbLS-NE" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saltwater Smile Suite | Teeth Whitening &amp; Tooth Gems, Tillamook OR</title>
-    <meta name="description" content="Hygienist-owned smile studio in Tillamook, Oregon offering professional teeth whitening and tooth gems in a calm, boutique setting. Orofacial myofunctional therapy beginning 2027." />
+    <title>Saltwater Smile Suite | Whitening, Tooth Gems &amp; Orofacial Myofunctional Therapy, Tillamook OR</title>
+    <meta name="description" content="Hygienist-owned smile studio in Tillamook, Oregon. Professional teeth whitening and tooth gems, now booking. Orofacial myofunctional therapy for children and adults begins in 2027, with consultation requests and provider referrals open now." />
     <link rel="canonical" href="https://saltwatersmilesuite.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saltwater Smile Suite" />
-    <meta property="og:title" content="Saltwater Smile Suite | Teeth Whitening &amp; Tooth Gems, Tillamook OR" />
-    <meta property="og:description" content="Hygienist-owned smile studio in Tillamook, Oregon offering professional teeth whitening and tooth gems in a calm, boutique setting. Orofacial myofunctional therapy beginning 2027." />
+    <meta property="og:title" content="Saltwater Smile Suite | Whitening, Tooth Gems &amp; Orofacial Myofunctional Therapy, Tillamook OR" />
+    <meta property="og:description" content="Hygienist-owned smile studio in Tillamook, Oregon. Professional teeth whitening and tooth gems, now booking. Orofacial myofunctional therapy for children and adults begins in 2027, with consultation requests and provider referrals open now." />
     <meta property="og:url" content="https://saltwatersmilesuite.com/" />
     <meta property="og:image" content="https://saltwatersmilesuite.com/images/homehome-dark.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -81,7 +81,11 @@
 
     <!-- NAV -->
     <nav>
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="site-menu" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <ul class="nav-links" id="site-menu">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li class="nav-has-dropdown"><a href="services.html">Smile Enhancements</a>
@@ -93,12 +97,10 @@
         </li>
         <li class="nav-has-dropdown"><a href="therapy.html">Myofunctional Therapy</a>
           <ul class="nav-sub">
-            <li><a href="therapy.html">Overview</a></li>
-            <li><a href="therapy-process.html">How It Works</a></li>
+            <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
             <li><a href="therapy-resources.html">Research</a></li>
             <li><a href="therapy-consult.html">Request a Consultation</a></li>
             <li><a href="therapy-referrals.html#form">Refer a Patient</a></li>
-            <li><a href="patient-portal.html">Patient Portal</a></li>
           </ul>
         </li>
         <li><a href="location.html">Location</a></li>
@@ -120,31 +122,19 @@
         <p class="hero-eyebrow">Hygienist-Owned &middot; Tillamook, Oregon</p>
         <div class="hero-rule"></div>
 
-        <div class="hero-services">
-          <a href="services.html">
-            <strong>Smile Enhancements</strong>
-            <span>Now Booking</span>
-          </a>
-          <div class="hero-sep"></div>
-          <a href="therapy.html">
-            <strong>Orofacial Myofunctional Therapy</strong>
-            <span>Beginning 2027</span>
-          </a>
-        </div>
-
-        <p class="hero-lede">A calm, boutique smile studio on the Oregon coast.</p>
-
-        <div class="hero-hours">
-          <div><span>Fri &ndash; Mon</span><strong>By Appointment</strong></div>
-          <div class="hero-sep"></div>
-          <div><span>Tue &ndash; Thu</span><strong>Closed</strong></div>
-        </div>
+        <p class="hero-lede">
+          Teeth whitening, tooth gems, and orofacial myofunctional therapy (OMT),
+          in a calm, boutique studio on the Oregon coast.
+        </p>
 
         <div class="hero-actions">
           <a href="services.html" class="hero-btn hero-btn--olive">Book Whitening &amp; Gems</a>
           <a href="therapy-consult.html" class="hero-btn hero-btn--blue">Myo Inquiry</a>
-          <a href="therapy-referrals.html#form" class="hero-btn hero-btn--refer">Refer a Patient</a>
         </div>
+
+        <p class="hero-provider">
+          <a href="therapy-referrals.html#form">Referring provider? Send a referral &rarr;</a>
+        </p>
       </div>
     </section>
 
@@ -155,17 +145,43 @@
         <div class="divider-center"></div>
         <p>
           A hygienist-owned studio on the Oregon coast, where we care as much
-          about how your smile functions as how it looks. Our professional
-          whitening and tooth gem services are offered in a calm, boutique
-          setting designed just for you.
+          about how your smile functions as how it looks, all in a calm,
+          boutique setting designed just for you.
         </p>
-        <p>
-          Beginning in 2027, we'll also offer orofacial myofunctional therapy,
-          supporting healthy breathing, swallowing, and jaw function for both
-          children and adults.
-        </p>
-        <a href="about.html" class="link-underline">Learn about us</a>
       </div>
+
+      <!-- the two sides of the practice -->
+      <div class="paths">
+        <article class="path-card path-card--smile">
+          <div class="path-body">
+            <p class="path-eyebrow">Now booking</p>
+            <h3 class="path-title">Smile Enhancements</h3>
+            <p class="path-text">
+              Professional teeth whitening and tooth gems in a calm,
+              comfortable setting.
+            </p>
+            <div class="path-actions">
+              <a href="services.html" class="path-btn path-btn--olive">View Services</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="path-card path-card--myo">
+          <div class="path-body">
+            <p class="path-eyebrow">Beginning 2027</p>
+            <h3 class="path-title">Orofacial Myofunctional Therapy</h3>
+            <p class="path-text">
+              Simple daily exercises for easier breathing, healthy swallowing,
+              and orthodontic results that last. For children and adults.
+            </p>
+            <div class="path-actions">
+              <a href="therapy.html" class="path-btn path-btn--blue">Learn About Therapy</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="intro-more"><a href="about.html" class="link-underline">Learn about us</a></p>
     </section>
 
         <section class="reviews-section">

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Refer a Patient — Orofacial Myofunctional Therapy — Saltwater Smile Suite</title>
+    <title>Refer a Patient for Orofacial Myofunctional Therapy | Saltwater Smile Suite, Tillamook OR</title>
     <meta name="description" content="Referral information and a fillable referral form for orthodontists, dentists, and other providers referring patients for orofacial myofunctional therapy in Tillamook, Oregon." />
     <link rel="canonical" href="https://saltwatersmilesuite.com/therapy-referrals.html" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saltwater Smile Suite" />
-    <meta property="og:title" content="Refer a Patient — Orofacial Myofunctional Therapy — Saltwater Smile Suite" />
+    <meta property="og:title" content="Refer a Patient for Orofacial Myofunctional Therapy | Saltwater Smile Suite, Tillamook OR" />
     <meta property="og:description" content="Referral information and a fillable referral form for orthodontists, dentists, and other providers." />
     <meta property="og:url" content="https://saltwatersmilesuite.com/therapy-referrals.html" />
     <meta property="og:image" content="https://saltwatersmilesuite.com/images/homehome-dark.jpg" />
@@ -26,7 +26,11 @@
 
     <!-- GLOBAL NAV -->
     <nav>
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="site-menu" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <ul class="nav-links" id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li class="nav-has-dropdown"><a href="services.html">Smile Enhancements</a>
@@ -38,12 +42,10 @@
         </li>
         <li class="nav-has-dropdown"><a href="therapy.html" class="active">Myofunctional Therapy</a>
           <ul class="nav-sub">
-            <li><a href="therapy.html">Overview</a></li>
-            <li><a href="therapy-process.html">How It Works</a></li>
+            <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
             <li><a href="therapy-resources.html">Research</a></li>
             <li><a href="therapy-consult.html">Request a Consultation</a></li>
             <li><a href="therapy-referrals.html#form">Refer a Patient</a></li>
-            <li><a href="patient-portal.html">Patient Portal</a></li>
           </ul>
         </li>
         <li><a href="location.html">Location</a></li>
@@ -54,10 +56,10 @@
     <!-- THERAPY SUB-NAV -->
     <div class="t-subnav">
       <div class="t-subnav-inner">
-        <span class="t-subnav-label">Myofunctional Therapy</span>
+        <span class="t-subnav-label">Orofacial Myofunctional Therapy</span>
         <ul class="t-subnav-links">
           <li><a href="therapy.html">Overview</a></li>
-          <li><a href="therapy-process.html">How It Works</a></li>
+          <li><a href="therapy-process.html">How It Works &amp; FAQs</a></li>
           <li><a href="therapy-resources.html">Research</a></li>
           <li><a href="therapy-consult.html">Request a Consultation</a></li>
           <li><a href="therapy-referrals.html#form" class="active">Refer a Patient</a></li>
@@ -142,7 +144,7 @@
               before therapy begins, progress updates timed to your treatment,
               and a completion report. After the in-person evaluation, most
               visits are over Zoom, so families outside Tillamook can take part.
-              We provide myofunctional therapy only, and refer back to you when
+              We provide OMT only, and refer back to you when
               findings fall outside our scope.
             </p>
           </div>
@@ -286,7 +288,7 @@
               <div class="t-form-group" role="group" aria-labelledby="rf-reasons-label">
                 <span class="t-form-legend" id="rf-reasons-label">Select all that apply <span class="rf-req" aria-hidden="true">*</span></span>
                 <ul class="t-checks rf-checks-1col rf-reasons">
-                  <li><label><input type="checkbox" name="referral_reasons" value="Myofunctional evaluation and treatment" /> <span>Myofunctional evaluation and treatment</span></label></li>
+                  <li><label><input type="checkbox" name="referral_reasons" value="OMT evaluation and treatment" /> <span>OMT evaluation and treatment</span></label></li>
                   <li>
                     <label><input type="checkbox" name="referral_reasons" value="Orthodontic support" data-rf-ortho /> <span>Orthodontic support <span class="rf-optional">(before, during or after treatment, or relapse)</span></span></label>
                     <div class="rf-sub" id="rfOrthoStage" hidden>

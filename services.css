@@ -94,7 +94,7 @@ footer {
 .page-header p {
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.14em;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -206,7 +206,7 @@ footer {
 .price {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -320,7 +320,7 @@ footer {
 .booking-price {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 300;
+  font-weight: 400;
   color: #a09888;
   margin-top: 0.5rem;
   letter-spacing: 0.05em;
@@ -535,7 +535,7 @@ footer {
 .modal-price {
   font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text);
   margin-bottom: 1.2rem;
 }
@@ -659,7 +659,7 @@ footer {
   padding: 0.75rem 2.5rem 0.75rem 1rem;
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-muted);
   cursor: pointer;
   outline: none;

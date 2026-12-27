@@ -8,7 +8,7 @@
   --olive:      #5a6147;
   --olive-dk:   #48503a;
   --text:       #2d2923;
-  --text-muted: #7a7060;
+  --text-muted: #685f51;
   --divider:    #b8ae99;
   --border:     #c4aa7a;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -107,13 +107,6 @@ nav .nav-portal {
 
 nav .nav-portal:hover { background: var(--cream); color: var(--olive); }
 
-/* when the links and button don't fit on one line, the button
-   moves to a centered second row instead of squeezing the links */
-@media (max-width: 900px) {
-  nav:has(.nav-portal) { flex-wrap: wrap; row-gap: 0.75rem; }
-  nav:has(.nav-portal) .nav-links { flex-basis: 100%; justify-content: center; }
-}
-
 /* ── Nav dropdown ──────────────────────── */
 .nav-has-dropdown {
   position: relative;
@@ -162,19 +155,124 @@ nav .nav-portal:hover { background: var(--cream); color: var(--olive); }
 
 .nav-has-dropdown:hover .nav-sub { display: block; }
 
-/* ── Responsive nav ────────────────────── */
-@media (max-width: 768px) {
-  nav { flex-wrap: wrap; gap: 0.5rem; padding: 0.9rem 1rem; }
-  .nav-links { gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
-}
+/* ── Phone & tablet menu ───────────────────
+   Below 900px the links fold behind a "Menu" button so the
+   sticky bar stays one slim row: Menu on the left, Patient
+   Portal on the right. Tapping Menu opens the full list,
+   with each dropdown's pages listed under it. */
+.nav-toggle { display: none; }
 
-@media (max-width: 480px) {
-  .nav-links { gap: 0.5rem; }
-  .nav-links a { font-size: 0.65rem; letter-spacing: 0.08em; }
-  .nav-icons { margin-left: 0; }
-  nav .nav-portal { font-size: 0.58rem; padding: 0.32rem 0.8rem; letter-spacing: 0.1em; }
-  /* Keep the longer therapy label inside the viewport */
-  .nav-sub li a { font-size: 0.6rem; letter-spacing: 0.06em; padding: 0.55rem 0.9rem; }
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0.65rem 1rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: none;
+    border: 0;
+    padding: 0.55rem 0.4rem 0.55rem 0.1rem;
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* three lines that turn into an X when the menu is open */
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .nav-toggle-icon { position: relative; }
+
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle-icon::before { top: -5px; }
+  .nav-toggle-icon::after  { top: 5px; }
+
+  nav.nav--open .nav-toggle-icon { background: transparent; }
+  nav.nav--open .nav-toggle-icon::before { transform: translateY(5px) rotate(45deg); }
+  nav.nav--open .nav-toggle-icon::after  { transform: translateY(-5px) rotate(-45deg); }
+
+  .nav-links {
+    display: none;
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0.65rem;
+    padding: 0.25rem 0 0.5rem;
+    border-top: 1px solid rgba(243, 237, 224, 0.2);
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  nav.nav--open .nav-links { display: flex; }
+
+  .nav-links > li { border-bottom: 1px solid rgba(243, 237, 224, 0.12); }
+  .nav-links > li:last-child { border-bottom: 0; }
+
+  .nav-links > li > a {
+    display: block;
+    padding: 0.95rem 0.25rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-links > li > a.active {
+    border-bottom: 0;
+    color: var(--border);
+    font-weight: 400;
+  }
+
+  /* dropdown pages sit open under their section */
+  .nav-sub,
+  .nav-has-dropdown:hover .nav-sub {
+    display: block;
+    position: static;
+    transform: none;
+    min-width: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 0 0.7rem 1rem;
+    margin-top: -0.35rem;
+  }
+
+  .nav-sub::before { display: none; }
+
+  .nav-sub li a {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: rgba(243, 237, 224, 0.8);
+  }
+
+  /* "Overview" and "Whitening & Gems" repeat the section link above them */
+  .nav-sub li.nav-sub-same { display: none; }
 }
 
 /* ══════════════════════════════════════════

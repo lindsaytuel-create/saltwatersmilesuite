@@ -136,7 +136,7 @@ body {
 .req {
   font-family: var(--font-serif);
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-muted);
 }
 
@@ -190,9 +190,9 @@ body {
   margin-top: 0.9rem;
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
-  color: #8a8172;
+  color: #6f6656;
   text-align: center;
 }
 
