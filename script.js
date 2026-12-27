@@ -2,7 +2,8 @@
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
     const target = document.querySelector(link.getAttribute('href'));
-    if (target) {
+    // research topic panels are opened by their own script below
+    if (target && !target.classList.contains('r-panel')) {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -66,4 +67,51 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   if (!current || row.scrollWidth <= row.clientWidth) return;
   var li = current.parentNode;
   row.scrollLeft = Math.max(0, li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2);
+})();
+
+// Research page: the topic cards show one topic at a time.
+// Links like therapy-resources.html#tongue-tie open that topic.
+(function () {
+  var nav = document.querySelector('.r-topics');
+  if (!nav) return;
+  var cards = Array.prototype.slice.call(nav.querySelectorAll('.r-topic'));
+  var panels = cards.map(function (c) { return document.getElementById(c.getAttribute('aria-controls')); });
+  var ids = panels.map(function (p) { return p.id; });
+
+  function show(id, scroll) {
+    if (ids.indexOf(id) < 0) id = ids[0];
+    panels.forEach(function (p, i) {
+      var on = p.id === id;
+      p.hidden = !on;
+      if (on) cards[i].setAttribute('aria-current', 'true');
+      else cards[i].removeAttribute('aria-current');
+    });
+    if (scroll) {
+      var panel = document.getElementById(id);
+      var top = panel.getBoundingClientRect().top;
+      // only scroll when the topic would open out of view
+      if (top < 60 || top > window.innerHeight * 0.65) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  var start = location.hash.slice(1);
+  show(start, false);
+  if (ids.indexOf(start) >= 0) {
+    requestAnimationFrame(function () { document.getElementById(start).scrollIntoView(); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) < 0) return;
+    e.preventDefault();
+    show(id, true);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
+
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1);
+    if (ids.indexOf(id) >= 0) show(id, true);
+  });
 })();

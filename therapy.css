@@ -2624,6 +2624,231 @@ body.therapy {
 
 .r-tt-study { margin-top: 2.25rem; text-align: left; }
 
+/* ══════════════════════════════════════════
+   RESEARCH PAGE: start-here video and topic panels
+   Visitors pick their concern; that topic's photos and
+   studies show below in the same order every time.
+══════════════════════════════════════════ */
+.r-start { padding-top: 3.25rem; padding-bottom: 3.5rem; }
+
+.r-kicker {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-clay);
+  margin-bottom: 1.4rem;
+}
+
+/* the one video, side by side with its description */
+.r-start-video {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.r-start-video .t-video-body { padding: 1.75rem 2rem; }
+
+/* each topic has its own color, used on its card and inside its panel */
+.r-topic--ortho,     .r-panel--ortho     { --r-accent: var(--t-indigo); }
+.r-topic--tongue,    .r-panel--tongue    { --r-accent: var(--t-deep); }
+.r-topic--breathing, .r-panel--breathing { --r-accent: var(--t-teal); }
+.r-topic--jaw,       .r-panel--jaw       { --r-accent: var(--t-clay); }
+
+.r-panel .t-case,
+.r-panel .t-study,
+.r-panel .r-stat { --t-accent: var(--r-accent); }
+.r-panel .r-stat { border-top-color: var(--r-accent); }
+
+.r-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.r-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.3rem 1.3rem 1.15rem;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-top: 3px solid var(--r-accent);
+  border-radius: 10px;
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.r-topic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(38, 55, 70, 0.1);
+}
+
+.r-topic-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--t-deep);
+}
+
+.r-topic-desc {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--t-slate);
+}
+
+.r-topic-count {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--r-accent);
+}
+
+/* the chosen topic fills in with its color */
+.r-topic[aria-current="true"] {
+  background: var(--r-accent);
+  border-color: var(--r-accent);
+  box-shadow: 0 10px 24px rgba(38, 55, 70, 0.14);
+}
+
+.r-topic[aria-current="true"] .r-topic-title,
+.r-topic[aria-current="true"] .r-topic-desc,
+.r-topic[aria-current="true"] .r-topic-count { color: #fff; }
+
+/* panels (without JavaScript they simply stack, one after another) */
+.r-panel {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--t-line);
+  scroll-margin-top: 4.5rem;
+}
+
+.r-panel[hidden] { display: none; }
+
+.r-panel-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.r-panel-head h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--t-deep);
+}
+
+.r-panel-head h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 0.8rem auto 1rem;
+  background: var(--r-accent);
+}
+
+.r-panel-head p {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--t-slate);
+}
+
+/* "Before & after" and "Studies" dividers inside a panel */
+.r-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--r-accent);
+}
+
+.r-label::before,
+.r-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--t-line);
+}
+
+.r-panel .t-cases { margin-top: 1.25rem; }
+
+.r-studies {
+  max-width: 780px;
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+
+.r-studies .r-stat { margin-top: 0; }
+
+.r-sublabel {
+  margin: 1.5rem 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-slate);
+}
+
+.r-sublabel:first-child { margin-top: 0; }
+
+.r-related {
+  max-width: 780px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.25rem;
+  background: var(--t-tint-warm);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--t-slate);
+}
+
+.r-note {
+  max-width: 680px;
+  margin: 3rem auto 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--t-slate);
+}
+
+@media (max-width: 860px) {
+  .r-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .r-start-video { grid-template-columns: 1fr; }
+  .r-start-video .t-video-body { padding: 1.35rem 1.4rem 1.5rem; }
+  .r-panel-head h2 { font-size: 1.7rem; }
+}
+
+@media (max-width: 420px) {
+  .r-topic { padding: 1rem 0.95rem; }
+  .r-topic-title { font-size: 1.2rem; }
+  .r-topic-desc { font-size: 0.8rem; }
+  .r-topic-count { letter-spacing: 0.08em; }
+}
+
 /* links to How It Works#faq land with the heading clear of the sticky menu */
 .t-faq { scroll-margin-top: 3.5rem; }
 
